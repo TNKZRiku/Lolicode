@@ -7,7 +7,8 @@
 <meta name="theme-color" content="#fff6fb" />
 <meta name="description" content="萝莉加密器：数字、大小写字母、中文与符号的可逆趣味编码，纯前端、零构建、可直接静态部署。" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 55C18 44 6 34 6 22 6 13 13 7 21 7c5 0 9 2 11 6 2-4 6-6 11-6 8 0 15 6 15 15 0 12-12 22-26 33z' fill='%23ff6fa5'/%3E%3C/svg%3E" />
-<title>萝莉加密器 · Loli Cipher</title>
+<!-- @@UI_TEXT@@ -->
+<title>萝莉加密算法 · Loli Cipher</title>
 <style>
   :root {
     --bg: #fff6fb;
@@ -258,52 +259,6 @@
     word-break: break-all;
   }
 
-  .examples h2,
-  .tips h2 { margin: 0 0 12px; font-size: 15px; }
-
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip {
-    appearance: none;
-    cursor: pointer;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.65);
-    color: var(--ink-2);
-    padding: 8px 14px;
-    font: inherit;
-    font-size: 13px;
-    transition: border-color 0.18s, color 0.18s, background 0.18s, transform 0.12s;
-  }
-  .chip:hover {
-    border-color: rgba(255, 111, 165, 0.45);
-    color: var(--pink);
-    background: #fff;
-  }
-  .chip:active { transform: scale(0.98); }
-
-  .small { font-size: 12.5px; }
-  .muted { color: var(--muted); }
-
-  .grid {
-    display: grid;
-    gap: 10px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .grid > div {
-    padding: 13px 14px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.55);
-    border: 1px solid var(--line);
-  }
-  .grid b {
-    display: block;
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    color: var(--pink);
-    margin-bottom: 4px;
-  }
-  .grid span { color: var(--ink-2); font-size: 13px; line-height: 1.65; }
-
   footer {
     display: flex;
     justify-content: space-between;
@@ -341,7 +296,6 @@
     .card { padding: 17px; border-radius: 20px; }
     .tabs { display: flex; width: 100%; }
     .tab { flex: 1; padding: 9px 12px; }
-    .grid { grid-template-columns: 1fr; }
     .btn.primary { min-width: 0; }
     .actions .btn { flex: 1; }
     .actions .btn.primary { flex-basis: 100%; }
@@ -357,74 +311,71 @@
 <body>
 <main class="wrap">
   <header class="hero">
+    <!-- @@UI_TEXT@@ -->
     <div class="badge">Loli Cipher</div>
-    <h1>萝莉加密器</h1>
-    <p class="sub">数字 · 字母 · 中文与符号 的可逆趣味编码</p>
-    <p class="privacy">所有计算都在本地浏览器完成，不会上传任何内容。</p>
+    <!-- @@UI_TEXT@@ -->
+    <h1>萝莉加密算法</h1>
+    <!-- @@UI_TEXT@@ -->
+    <p class="sub">让语言更可爱</p>
+    <!-- @@UI_TEXT@@ -->
+    <p class="privacy">像星星一样遥远，所以才会觉得美丽么...</p>
   </header>
 
   <section class="card">
-    <div class="tabs" role="tablist" aria-label="模式">
-      <button class="tab active" type="button" role="tab" aria-selected="true" data-mode="encrypt">加密</button>
-      <button class="tab" type="button" role="tab" aria-selected="false" data-mode="decrypt">解密</button>
+    <!-- @@UI_TEXT@@ -->
+    <div class="tabs" role="tablist" aria-label="身份">
+      <!-- @@UI_TEXT@@ -->
+      <button class="tab active" type="button" role="tab" aria-selected="true" data-mode="encrypt">约定</button>
+      <!-- @@UI_TEXT@@ -->
+      <button class="tab" type="button" role="tab" aria-selected="false" data-mode="decrypt">兑现</button>
     </div>
 
     <div class="panel">
-      <label class="field-label" for="input" id="input-label">明文</label>
-      <textarea id="input" spellcheck="false" autocomplete="off" placeholder="输入要加密的文本……"></textarea>
+      <!-- @@UI_TEXT@@ -->
+      <label class="field-label" for="input" id="input-label">约定</label>
+      <!-- @@UI_TEXT@@ -->
+      <textarea id="input" spellcheck="false" autocomplete="off" placeholder="请输入你许下的约定……"></textarea>
       <div class="meta">
+        <!-- @@UI_TEXT@@ -->
         <span id="input-count">0 字</span>
+        <!-- @@UI_TEXT@@ -->
         <span id="hint">支持混合文本：数字、大小写字母、中文、符号、空格</span>
       </div>
     </div>
 
     <div class="actions">
-      <button class="btn primary" id="run" type="button">加密</button>
+      <!-- @@UI_TEXT@@ -->
+      <button class="btn primary" id="run" type="button">兑现</button>
+      <!-- @@UI_TEXT@@ -->
       <button class="btn" id="swap" type="button" title="把输出放回输入并切换模式">交换</button>
-      <button class="btn" id="clear" type="button">清空</button>
+      <!-- @@UI_TEXT@@ -->
+      <button class="btn" id="clear" type="button">忘却</button>
     </div>
 
     <div class="error" id="error" role="alert" hidden></div>
 
     <div class="panel">
       <div class="output-head">
-        <label class="field-label" for="output" id="output-label">密文</label>
+        <!-- @@UI_TEXT@@ -->
+        <label class="field-label" for="output" id="output-label">许下的约定</label>
+        <!-- @@UI_TEXT@@ -->
         <button class="btn tiny" id="copy" type="button">复制</button>
       </div>
-      <textarea id="output" readonly spellcheck="false" placeholder="结果会显示在这里……"></textarea>
+      <!-- @@UI_TEXT@@ -->
+      <textarea id="output" readonly spellcheck="false" placeholder="约定已成……"></textarea>
       <div class="meta">
+        <!-- @@UI_TEXT@@ -->
         <span id="output-count">0 字</span>
+        <!-- @@UI_TEXT@@ -->
         <span id="status" aria-live="polite">等待输入</span>
       </div>
     </div>
   </section>
 
-  <section class="card examples">
-    <h2>试试看</h2>
-    <div class="chips">
-      <button class="chip" type="button" data-example="0123456789">数字 0–9</button>
-      <button class="chip" type="button" data-example="ABCXYZabcxyz">字母 A–Z / a–z</button>
-      <button class="chip" type="button" data-example="中文">中文</button>
-      <button class="chip" type="button" data-example="~！">转义 ~ 和 ！</button>
-      <button class="chip" type="button" data-example="A1中~！">混合文本</button>
-    </div>
-    <p class="small muted" style="margin:12px 0 0">
-      解密时可以直接粘贴密文；合法密文本身不含空白，页面会自动忽略你粘贴时带入的换行和空格。
-    </p>
-  </section>
-
-  <section class="card tips">
-    <h2>规则速览</h2>
-    <div class="grid">
-      <div><b>数字</b><span>基串「萝莉最棒啦」：0–4 改对应位置，5–9 再在末尾加 ~</span></div>
-      <div><b>大写</b><span>基串「萝莉天下第一」：每 6 个字母一圈，标记依次为 ~、！、~！、~~！</span></div>
-      <div><b>小写</b><span>基串「萝莉世界第一」：分组与标记规则同大写</span></div>
-      <div><b>其他</b><span>「萝莉是」+ 5 个名字；Unicode 十进制补足 5 位，固定 23 字一块</span></div>
-    </div>
-  </section>
-
   <footer>
+    <!-- @@UI_TEXT@@ -->
     <span>仅供娱乐 · 不是密码学安全加密</span>
+    <!-- @@UI_TEXT@@ -->
     <a href="tests.html">自检 / 测试</a>
   </footer>
 </main>
@@ -432,6 +383,7 @@
 <div id="toast" role="status" aria-live="polite"></div>
 
 <noscript>
+  <!-- @@UI_TEXT@@ -->
   <p style="text-align:center;color:#9c2f4f">需要启用 JavaScript 才能使用萝莉加密器。</p>
 </noscript>
 
@@ -503,7 +455,9 @@
   }
 
   function updateCounts() {
+    // @@UI_TEXT@@
     inputCount.textContent = countChars(input.value) + ' 字';
+    // @@UI_TEXT@@
     outputCount.textContent = countChars(output.value) + ' 字';
   }
 
@@ -526,11 +480,16 @@
       tab.setAttribute('aria-selected', active ? 'true' : 'false');
     });
 
-    inputLabel.textContent = isEncrypt ? '明文' : '密文';
-    outputLabel.textContent = isEncrypt ? '密文' : '明文';
-    runBtn.textContent = isEncrypt ? '加密' : '解密';
-    input.placeholder = isEncrypt ? '输入要加密的文本……' : '粘贴要解密的密文……';
-    output.placeholder = isEncrypt ? '密文会显示在这里……' : '明文会显示在这里……';
+    // @@UI_TEXT@@
+    inputLabel.textContent = isEncrypt ? '约定' : '兑现';
+    // @@UI_TEXT@@
+    outputLabel.textContent = isEncrypt ? '兑现' : '约定';
+    // @@UI_TEXT@@
+    runBtn.textContent = isEncrypt ? '许下约定' : '兑现约定';
+    // @@UI_TEXT@@
+    input.placeholder = isEncrypt ? '许下约定……' : '兑现约定……';
+    // @@UI_TEXT@@
+    output.placeholder = isEncrypt ? '请一定，重视……' : '那时候，我说……';
 
     hideError();
     updateCounts();
@@ -543,6 +502,7 @@
     const text = input.value;
     if (!text) {
       output.value = '';
+      // @@UI_TEXT@@
       status.textContent = '等待输入';
       updateCounts();
       return;
@@ -551,19 +511,23 @@
     try {
       const result = mode === 'encrypt' ? encrypt(text) : decrypt(text);
       output.value = result;
+      // @@UI_TEXT@@
       status.textContent = mode === 'encrypt' ? '加密完成' : '解密完成';
     } catch (error) {
       output.value = '';
       if (error && error.name === 'CipherError') {
         const position = typeof error.position === 'number' ? error.position : 0;
         const source = mode === 'decrypt' ? text.replace(/\s+/g, '') : text;
+        // @@UI_TEXT@@
         const where = '第 ' + (position + 1) + ' 个字符附近';
         showError(
+          // @@UI_TEXT@@
           mode === 'encrypt' ? '加密失败' : '解密失败',
           where + '：' + error.message,
           snippetAround(source, position)
         );
       } else {
+        // @@UI_TEXT@@
         showError('出错了', error && error.message ? error.message : String(error), '');
       }
     }
@@ -574,6 +538,7 @@
   function swap() {
     const out = output.value;
     if (!out) {
+      // @@UI_TEXT@@
       showToast('输出为空，先运行一次');
       return;
     }
@@ -596,6 +561,7 @@
   async function copyOutput() {
     const text = output.value;
     if (!text) {
+      // @@UI_TEXT@@
       showToast('没有可复制的内容');
       return;
     }
@@ -614,10 +580,12 @@
         helper.remove();
         if (!ok) throw new Error('copy failed');
       }
+      // @@UI_TEXT@@
       showToast('已复制');
     } catch (error) {
       output.focus();
       output.select();
+      // @@UI_TEXT@@
       showToast('自动复制失败，已选中文本');
     }
   }
@@ -644,15 +612,6 @@
       event.preventDefault();
       run();
     }
-  });
-
-  document.querySelectorAll('.chip').forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      setMode('encrypt');
-      input.value = chip.dataset.example || '';
-      run();
-      input.focus();
-    });
   });
 
   setMode('encrypt');

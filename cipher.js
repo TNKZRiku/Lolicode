@@ -117,6 +117,7 @@
    */
   function encrypt(text) {
     if (typeof text !== 'string') {
+      // @@UI_TEXT@@
       throw new TypeError('encrypt() 需要字符串参数');
     }
 
@@ -127,12 +128,11 @@
       const cp = ch.codePointAt(0);
 
       if (cp > 0xffff) {
-        throw new CipherError(
-          `不支持非 BMP 字符（U+${cp.toString(16).toUpperCase()}），请改用 BMP 范围内的字符`,
-          charIndex
-        );
+        // @@UI_TEXT@@
+        throw new CipherError(`不支持非 BMP 字符（U+${cp.toString(16).toUpperCase()}），请改用 BMP 范围内的字符`, charIndex);
       }
       if (cp >= 0xd800 && cp <= 0xdfff) {
+        // @@UI_TEXT@@
         throw new CipherError('不支持孤立的 UTF-16 代理项', charIndex);
       }
 
@@ -168,6 +168,7 @@
    */
   function decrypt(cipher) {
     if (typeof cipher !== 'string') {
+      // @@UI_TEXT@@
       throw new TypeError('decrypt() 需要字符串参数');
     }
 
@@ -186,12 +187,14 @@
           i += BANG_ESCAPE.length;
           continue;
         }
+        // @@UI_TEXT@@
         fail('以“好”开头的片段不是完整的“好耶！”转义', i);
       }
 
       // 2) 名字块：萝莉是 + 5 个名字，共 23 字
       if (s.startsWith(NAME_PREFIX, i)) {
         if (i + 23 > n) {
+          // @@UI_TEXT@@
           fail('名字块不完整：需要“萝莉是”加 5 个名字，共 23 个字符', i);
         }
 
@@ -201,6 +204,7 @@
           const name = s.slice(start, start + 4);
           const digit = NAME_TO_DIGIT.get(name);
           if (digit === undefined) {
+            // @@UI_TEXT@@
             fail(`第 ${j + 1} 个名字无法识别：“${name}”`, start);
           }
           digits += digit;
@@ -208,6 +212,7 @@
 
         const codePoint = parseInt(digits, 10);
         if (!isBmpScalar(codePoint)) {
+          // @@UI_TEXT@@
           fail(`Unicode 码 ${codePoint} 不是合法的 BMP 字符`, i);
         }
 
@@ -241,22 +246,19 @@
           else if (fourth === '下') category = 'upper';
           else if (fourth === '界') category = 'lower';
           else {
-            fail(
-              `无法识别的码字第 4 个字符：“${fourth === undefined ? '（结尾）' : fourth}”`,
-              i + 3
-            );
+            // @@UI_TEXT@@
+            fail(`无法识别的码字第 4 个字符：“${fourth === undefined ? '（结尾）' : fourth}”`, i + 3);
           }
         } else {
-          fail(
-            `无法识别的码字第 3 个字符：“${third === undefined ? '（结尾）' : third}”`,
-            i + 2
-          );
+          // @@UI_TEXT@@
+          fail(`无法识别的码字第 3 个字符：“${third === undefined ? '（结尾）' : third}”`, i + 2);
         }
 
         if (category === 'digit') {
           const chunk = s.slice(i, i + 5);
           const pos = DIGIT_PATTERN_TO_POS.get(chunk);
           if (pos === undefined) {
+            // @@UI_TEXT@@
             fail(`无法识别的数字块：“${chunk}”`, i);
           }
 
@@ -267,6 +269,7 @@
             i++;
           }
           if (tildes > 1) {
+            // @@UI_TEXT@@
             fail('数字块后的“~”过多：0~9 最多只有 1 个', i - tildes);
           }
 
@@ -280,6 +283,7 @@
         const chunk = s.slice(i, i + 6);
         const pos = patternMap.get(chunk);
         if (pos === undefined) {
+          // @@UI_TEXT@@
           fail(`无法识别的${label}字母块：“${chunk}”`, i);
         }
 
@@ -295,6 +299,7 @@
             cycle = 3;
             i += 2;
           } else if (s[i + 1] === '~') {
+            // @@UI_TEXT@@
             fail('非法标记：“~~”后面缺少“！”', i);
           } else {
             cycle = 1;
@@ -307,6 +312,7 @@
 
         const index = cycle * 6 + pos;
         if (index > 25) {
+          // @@UI_TEXT@@
           fail(`字母序号 ${index} 超出 A~Z / a~z 范围（标记与位置不匹配）`, markerStart);
         }
 
@@ -314,6 +320,7 @@
         continue;
       }
 
+      // @@UI_TEXT@@
       fail(`无法识别的字符：“${ch}”`, i);
     }
 
